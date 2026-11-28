@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050816">
+    <meta name="description" content="GestureVerse - Markerless Webcam Augmented Reality Experience">
+
+    <title>GestureVerse | Immersive AR Experience</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">✧</div>
+
+        <div>
+            <h1>GESTURE<span>VERSE</span></h1>
+            <p>REAL-TIME MARKERLESS WEBCAM AR ENVIRONMENT</p>
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="header-tag">
+            <span class="live-dot"></span>
+            HAND TRACKING SYSTEM
+        </div>
+
+        <div class="version-tag">
+            XR EXPERIENCE · v2.0
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN DASHBOARD -->
+<main class="dashboard">
+
+    <!-- LEFT: 3D WORLD -->
+    <section class="world-panel">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">INTERACTIVE ENVIRONMENT</span>
+                <h2>3D WORLD</h2>
+            </div>
+
+            <span class="mode-status" id="mode-label">
+                VIRTUAL MODE
+            </span>
+
+        </div>
+
+
+        <!-- THREE.JS CONTAINER -->
+        <div id="solar-container">
+
+            <video id="ar-webcam"
+                   autoplay
+                   playsinline
+                   muted></video>
+
+            <div class="ar-overlay"></div>
+
+            <div class="world-label">
+                GESTUREVERSE / LIVE WORLD
+            </div>
+
+            <div class="ar-hint">
+                <span class="hint-icon">✦</span>
+                Enable camera to begin interacting
+            </div>
+
+        </div>
+
+
+        <!-- MODE CONTROLS -->
+        <div class="mode-controls">
+
+            <button class="mode-button"
+                    id="ar-mode">
+
+                <span>◉</span>
+                AR MODE
+
+            </button>
+
+            <button class="mode-button active"
+                    id="virtual-mode">
+
+                <span>◇</span>
+                VIRTUAL MODE
+
+            </button>
+
+        </div>
+
+
+        <p class="mode-description" id="mode-description">
+            Virtual mode: interact with 3D objects in a digital environment.
+        </p>
+
+        <div class="particle-presets" aria-label="Particle presets">
+            <span class="particle-presets-label">PARTICLE PRESET</span>
+            <div class="particle-preset-list">
+                <button type="button" class="particle-preset active" data-particle-mode="spread">Sphere</button>
+                <button type="button" class="particle-preset" data-particle-mode="gather">Core</button>
+                <button type="button" class="particle-preset" data-particle-mode="heart">Heart</button>
+                <button type="button" class="particle-preset" data-particle-mode="star">Star</button>
+                <button type="button" class="particle-preset" data-particle-mode="galaxy">Galaxy</button>
+            </div>
+        </div>
+
+
+        <!-- RESET -->
+        <button class="reset-button" id="reset-world">
+            <span>↻</span>
+            RESET ENVIRONMENT
+        </button>
+
+
+        <!-- GESTURE GUIDE -->
+        <div class="quick-guide">
+
+            <div class="guide-heading">
+
+                <div>
+                    <span class="eyebrow">INTERACTION LIBRARY</span>
+                    <h3>GESTURE CONTROL GUIDE</h3>
+                </div>
+
+                <span class="guide-tag">
+                    HAND INTERACTION
+                </span>
+
+            </div>
+
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🤏</div>
+
+                    <div>
+                        <h4>PINCH</h4>
+                        <p>Move and scale the currently selected object</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">✊</div>
+
+                    <div>
+                        <h4>FIST</h4>
+                        <p>Gather particles into a core and shrink the object</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🖐️</div>
+
+                    <div>
+                        <h4>OPEN PALM</h4>
+                        <p>Spread particles and rotate the selected object</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">✌️</div>
+
+                    <div>
+                        <h4>PEACE SIGN</h4>
+                        <p>Show a heart particle shape</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🤟</div>
+
+                    <div>
+                        <h4>THREE FINGERS</h4>
+                        <p>Show a star particle shape</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🤘</div>
+
+                    <div>
+                        <h4>ROCK SIGN</h4>
+                        <p>Show a galaxy particle shape and pink tint</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🙌</div>
+
+                    <div>
+                        <h4>TWO HANDS</h4>
+                        <p>Hold both palms open to zoom the environment</p>
+                    </div>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🖐️</div>
+
+                    <div>
+                        <h4>PALM ANCHOR</h4>
+                        <p>Attach an object to your palm</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- RIGHT: CONTROL CENTER -->
+    <aside class="control-panel">
+
+
+        <div class="panel-title">
+
+            <div>
+                <span class="eyebrow">SYSTEM CONTROLS</span>
+                <h2>CONTROL CENTER</h2>
+            </div>
+
+            <div class="panel-icon">⌘</div>
+
+        </div>
+
+
+
+        <!-- CAMERA CARD -->
+        <div class="control-card">
+
+            <div class="card-heading">
+
+                <h3>CAMERA & HAND TRACKING</h3>
+
+                <span class="live-label offline" id="camera-live-label" aria-live="polite">
+                    <span class="live-dot"></span>
+                    <span class="live-text">OFFLINE</span>
+                </span>
+
+            </div>
+
+
+            <div class="camera-preview">
+
+                <video id="webcam"
+                       autoplay
+                       playsinline
+                       muted></video>
+
+                <canvas id="hand-canvas"></canvas>
+
+                <div class="camera-overlay-label">
+                    WEBCAM FEED
+                </div>
+
+            </div>
+
+            <label class="setting-label" for="camera-device">Camera device</label>
+            <select id="camera-device" class="setting-select" aria-label="Camera device">
+                <option value="">Default camera</option>
+            </select>
+
+            <button class="primary-button" id="start-camera">
+                <span>◉</span>
+                START CAMERA
+            </button>
+
+            <button class="secondary-button" id="stop-camera" disabled>
+                STOP CAMERA
+            </button>
+
+
+            <p class="status-text" id="gesture-status" role="status" aria-live="polite">
+                Waiting for camera initialization...
+            </p>
+
+
+            <!-- RECOGNITION -->
+            <div class="recognition-panel">
+
+                <div class="recognition-row">
+
+                    <span>HANDS DETECTED</span>
+
+                    <strong id="hands-count">0</strong>
+
+                </div>
+
+
+                <div class="recognition-row">
+
+                    <span>CURRENT GESTURE</span>
+
+                    <strong id="current-gesture">WAITING</strong>
+
+                </div>
+
+            </div>
+
+        <div class="diagnostics-grid" aria-live="polite">
+            <div><span>FRAME RATE</span><strong id="fps-value">-- FPS</strong></div>
+            <div><span>TRACKING CONFIDENCE</span><strong id="confidence-value">--%</strong></div>
+            <div><span>TRACKING LATENCY</span><strong id="latency-value">-- ms</strong></div>
+        </div>
+
+        </div>
+
+        <div class="control-card settings-card">
+        <div class="card-heading">
+            <h3>CALIBRATION & PERFORMANCE</h3>
+            <span class="card-symbol">⚙</span>
+        </div>
+
+        <label class="setting-label" for="pinch-sensitivity">
+            Pinch sensitivity <strong id="pinch-sensitivity-value">0.32</strong>
+        </label>
+        <input id="pinch-sensitivity" type="range" min="0.18" max="0.55" step="0.01" value="0.32">
+
+        <label class="setting-label" for="pointer-smoothing">
+            Pointer smoothing <strong id="pointer-smoothing-value">55%</strong>
+        </label>
+        <input id="pointer-smoothing" type="range" min="0" max="0.9" step="0.05" value="0.55">
+
+        <label class="setting-label" for="object-interaction-mode">Pinch action</label>
+        <select id="object-interaction-mode" class="setting-select">
+            <option value="move-scale">Move and scale</option>
+            <option value="move">Move only</option>
+            <option value="scale">Scale only</option>
+        </select>
+
+        <label class="setting-label" for="performance-quality">Performance profile</label>
+        <select id="performance-quality" class="setting-select">
+            <option value="low">Power saver · 1,000 particles</option>
+            <option value="standard" selected>Balanced · 3,000 particles</option>
+            <option value="high">High detail · 6,000 particles</option>
+        </select>
+
+        <p class="settings-note">Settings are saved in this browser. Camera video is processed locally.</p>
+        </div>
+
+        <div class="control-card settings-card">
+        <div class="card-heading">
+            <h3>GESTURE CONTROLS</h3>
+            <span class="card-symbol">✋</span>
+        </div>
+        <label class="toggle-row"><input type="checkbox" data-gesture-toggle="pinch" checked> Pinch: select / move / scale</label>
+        <label class="toggle-row"><input type="checkbox" data-gesture-toggle="fist" checked> Fist: particle core / shrink</label>
+        <label class="toggle-row"><input type="checkbox" data-gesture-toggle="shapes" checked> Peace / three-finger / rock effects</label>
+        <label class="toggle-row"><input type="checkbox" data-gesture-toggle="twoHandZoom" checked> Two open palms: zoom</label>
+        <label class="toggle-row"><input type="checkbox" data-gesture-toggle="openPalm" checked> Open palm: rotate object</label>
+        </div>
+
+        <div class="control-card settings-card">
+        <div class="card-heading">
+            <h3>SCENE & ACCESSIBILITY</h3>
+            <span class="card-symbol">✧</span>
+        </div>
+        <label class="setting-label" for="scene-theme">Environment theme</label>
+        <select id="scene-theme" class="setting-select">
+            <option value="aurora">Aurora</option>
+            <option value="ocean">Ocean</option>
+            <option value="ember">Ember</option>
+        </select>
+        <div class="scene-actions">
+            <button class="secondary-button" id="save-layout">SAVE SCENE</button>
+            <button class="secondary-button" id="load-layout">LOAD SCENE</button>
+        </div>
+        <label class="toggle-row"><input type="checkbox" id="reduced-motion"> Reduce 3D motion</label>
+        <p class="settings-note">Keyboard: arrows move · +/- scale · 1–3 select objects · Esc deselect.</p>
+        </div>
+
+
+        <!-- OBJECT INFORMATION -->
+        <div class="control-card">
+
+            <div class="card-heading">
+
+                <h3>OBJECT INFORMATION</h3>
+
+                <span class="card-symbol">◇</span>
+
+            </div>
+
+
+            <p>Selected Object</p>
+
+            <div class="info-box" id="selected-object">
+                No Object Selected
+            </div>
+
+            <p>Pointing At</p>
+
+            <div class="info-box" id="hover-object">
+                No object under pointer
+            </div>
+
+
+            <p>Object Position</p>
+
+            <div class="info-box position-box" id="object-position">
+                X: 0 | Y: 0 | Z: 0
+            </div>
+
+
+            <div class="anchor-section">
+
+                <button class="anchor-button" id="toggle-anchor">
+                    ENABLE PALM ANCHOR
+                </button>
+
+                <p class="status-text" id="anchor-status">
+                    Palm anchor is off
+                </p>
+
+                <button class="anchor-button change-object-button" id="change-object">
+                    CHANGE SELECTED OBJECT
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ENVIRONMENT STATUS -->
+        <div class="control-card">
+
+            <div class="card-heading">
+
+                <h3>ENVIRONMENT STATUS</h3>
+
+                <span class="card-symbol">◎</span>
+
+            </div>
+
+
+            <div class="environment-row">
+                <span>Rendering Engine</span>
+                <strong>Three.js</strong>
+            </div>
+
+
+            <div class="environment-row">
+                <span>Hand Tracking</span>
+                <strong>MediaPipe</strong>
+            </div>
+
+
+            <div class="environment-row">
+                <span>AR Type</span>
+                <strong>Markerless AR</strong>
+            </div>
+
+
+            <div class="environment-row">
+                <span>Supported Hands</span>
+                <strong>2 Hands</strong>
+            </div>
+
+
+            <div class="environment-row">
+                <span>Interaction</span>
+                <strong>Gesture Based</strong>
+            </div>
+
+
+            <div class="environment-row">
+                <span>Particle System</span>
+                <strong id="particle-count-display">3000 Particles</strong>
+            </div>
+
+        </div>
+
+
+        <!-- TECHNOLOGY CARD -->
+        <div class="technology-card">
+
+            <span class="eyebrow">POWERED BY</span>
+
+            <div class="technology-list">
+
+                <span>THREE.JS</span>
+                <span>MEDIAPIPE</span>
+                <span>WEBGL</span>
+
+            </div>
+
+            <p>
+                Bringing digital objects into an interactive
+                markerless environment.
+            </p>
+
+        </div>
+
+
+    </aside>
+
+</main>
+
+
+
+<!-- FOOTER -->
+<footer class="footer-note">
+
+    <span class="footer-symbol">✧</span>
+
+    GESTUREVERSE
+
+    <span class="footer-divider">|</span>
+
+    INTERACTIVE 3D EXPERIENCE
+
+    <span class="footer-divider">|</span>
+
+    POWERED BY THREE.JS & MEDIAPIPE
+
+</footer>
+
+
+<!-- MAIN SCRIPT -->
+<script type="module" src="./script.js"></script>
+
+</body>
+</html>
